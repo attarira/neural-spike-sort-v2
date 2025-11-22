@@ -1,0 +1,124 @@
+clustering:
+  KMeans:
+    - n_clusters: 3
+      n_init: 50
+      max_iter: 1000
+      random_state: 42
+    - n_clusters: 4
+      n_init: 50
+      max_iter: 1000
+      random_state: 42
+    - n_clusters: 5
+      n_init: 50
+      max_iter: 1000
+      random_state: 42
+    - n_clusters: 6
+      n_init: 50
+      max_iter: 1000
+      random_state: 42
+    - n_clusters: 8
+      n_init: 50
+      max_iter: 1000
+      random_state: 42
+  GMM:
+    - n_components: 3
+      covariance_type: full
+    - n_components: 4
+      covariance_type: full
+    - n_components: 5
+      covariance_type: diag
+    - n_components: 6
+      covariance_type: diag
+  SpectralClustering:
+    - n_clusters: 3
+      affinity: nearest_neighbors
+      n_neighbors: 10
+      assign_labels: kmeans
+    - n_clusters: 5
+      affinity: nearest_neighbors
+      n_neighbors: 15
+      assign_labels: kmeans
+    - n_clusters: 7
+      affinity: nearest_neighbors
+      n_neighbors: 15
+      assign_labels: kmeans
+    - n_clusters: 3
+      affinity: nearest_neighbors
+      n_neighbors: 10
+      assign_labels: discretize
+    - n_clusters: 5
+      affinity: nearest_neighbors
+      n_neighbors: 15
+      assign_labels: discretize
+    - n_clusters: 7
+      affinity: nearest_neighbors
+      n_neighbors: 15
+      assign_labels: discretize
+  DBSCAN:
+    - eps: 0.5
+      min_samples: 5
+    - eps: 0.3
+      min_samples: 5
+    - eps: 0.8
+      min_samples: 5
+    - eps: 0.5
+      min_samples: 10
+    - eps: 0.4
+      min_samples: 5
+    - eps: 0.6
+      min_samples: 5
+    - eps: 1.0
+      min_samples: 5
+    - eps: 0.4
+      min_samples: 10
+    - eps: 0.6
+      min_samples: 10
+    - eps: 1.0
+      min_samples: 10
+    - eps: 0.4
+      min_samples: 15
+    - eps: 0.6
+      min_samples: 15
+    - eps: 0.8
+      min_samples: 15
+    - eps: 1.0
+      min_samples: 15
+    - eps: 1.2
+      min_samples: 10
+    - eps: 1.5
+      min_samples: 10
+  DirichletProcess:
+    - n_components: 20
+      covariance_type: full
+      reg_covar: 0.0001
+      max_iter: 200
+    - n_components: 50
+      covariance_type: full
+      reg_covar: 0.0001
+      max_iter: 200
+  HMM:
+    - n_components: 3
+      n_iter: 100
+      covariance_type: full
+    - n_components: 5
+      n_iter: 150
+      covariance_type: full
+  Agglomerative:
+    - n_clusters: 3
+      linkage: ward
+    - n_clusters: 5
+      linkage: ward
+    - n_clusters: 7
+      linkage: ward
+  OPTICS:
+    - min_samples: 5
+      xi: 0.05
+      min_cluster_size: 0.05
+    - min_samples: 10
+      xi: 0.05
+      min_cluster_size: 0.05
+  MeanShift:
+    - bandwidth: auto
+      bin_seeding: true
+    - bandwidth: auto
+      bin_seeding: true
